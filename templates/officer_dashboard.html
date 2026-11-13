@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Officer Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4"><span class="eyebrow text-primary">REGISTRATION OFFICER</span><h2 class="fw-bold">Application Review</h2><p class="text-secondary">Review applicant details and update the application status.</p></div>
+<div class="panel">
+  <div class="table-responsive"><table class="table align-middle mb-0">
+    <thead><tr><th>ID</th><th>Applicant</th><th>Child</th><th>Submitted</th><th>Status</th><th>Review</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+      <tr>
+        <td>BC-{{ a.created_at[:4] }}-{{ "%05d"|format(a.id) }}</td><td>{{ a.applicant_name }}</td><td>{{ a.child_name }}</td><td>{{ a.created_at[:10] }}</td>
+        <td><span class="status status-{{ a.status|lower|replace(' ','-') }}">{{ a.status }}</span></td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary mb-1" href="{{ url_for('application_detail', application_id=a.id) }}">Details</a>
+          <form method="post" action="{{ url_for('review_application', application_id=a.id) }}" class="review-form mt-1">
+            <select class="form-select form-select-sm mb-1" name="status">
+              <option value="Under Verification" {% if a.status == 'Under Verification' %}selected{% endif %}>Under Verification</option>
+              <option value="Approved" {% if a.status == 'Approved' %}selected{% endif %}>Approve</option>
+              <option value="Rejected" {% if a.status == 'Rejected' %}selected{% endif %}>Reject</option>
+            </select>
+            <input class="form-control form-control-sm mb-1" name="remarks" placeholder="Reason / remarks (required for rejection)" value="{{ a.remarks }}">
+            <button class="btn btn-sm btn-primary">Update</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="text-center py-5 text-secondary">No applications received yet.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

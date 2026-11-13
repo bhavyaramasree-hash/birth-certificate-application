@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Applicant Registration{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="form-card">
+    <div class="text-center mb-4"><div class="round-icon">✦</div><h2 class="fw-bold">Create Applicant Account</h2><p class="text-secondary">Register to submit and track an application.</p></div>
+    <form method="post">
+      <label class="form-label">Full name</label><input class="form-control mb-3" name="full_name" required>
+      <label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required>
+      <label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" minlength="8" required>
+      <label class="form-label">Confirm password</label><input class="form-control mb-4" type="password" name="confirm_password" minlength="8" required>
+      <button class="btn btn-primary w-100 btn-lg">Create Account</button>
+    </form>
+    <p class="text-center mt-3 mb-0 text-secondary">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</div>
+{% endblock %}

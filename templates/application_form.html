@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}New Birth Application{% endblock %}
+{% block content %}
+<div class="mb-4"><span class="eyebrow text-primary">APPLICATION FORM</span><h2 class="fw-bold">Birth Certificate Application</h2><p class="text-secondary">Enter the details carefully. All fields are required.</p></div>
+<form method="post" enctype="multipart/form-data" class="panel p-3 p-md-4">
+  <h5 class="section-title">Child Details</h5>
+  <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Child's full name</label><input class="form-control" name="child_name" required></div>
+    <div class="col-md-6"><label class="form-label">Date of birth</label><input class="form-control" type="date" name="dob" required></div>
+    <div class="col-md-6"><label class="form-label">Gender</label><select class="form-select" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+    <div class="col-md-6"><label class="form-label">Place of birth</label><input class="form-control" name="place_of_birth" placeholder="Hospital / Village / Town" required></div>
+  </div>
+  <hr class="my-4">
+  <h5 class="section-title">Parent Details</h5>
+  <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Father's name</label><input class="form-control" name="father_name" required></div>
+    <div class="col-md-6"><label class="form-label">Mother's name</label><input class="form-control" name="mother_name" required></div>
+    <div class="col-md-6"><label class="form-label">Contact number</label><input class="form-control" name="phone" type="tel" pattern="[0-9+ -]{10,15}" required></div>
+    <div class="col-md-6"><label class="form-label">Full address</label><textarea class="form-control" name="address" rows="2" required></textarea></div>
+  </div>
+  <hr class="my-4">
+  <h5 class="section-title">Supporting Document</h5>
+  <label class="form-label">Upload one document (PDF, JPG or PNG; maximum 5 MB)</label>
+  <input class="form-control" type="file" name="document" accept=".pdf,.png,.jpg,.jpeg" required>
+  <div class="d-flex flex-wrap gap-2 mt-4"><button class="btn btn-primary btn-lg">Submit Application</button><a class="btn btn-light btn-lg" href="{{ url_for('applicant_dashboard') }}">Cancel</a></div>
+</form>
+{% endblock %}

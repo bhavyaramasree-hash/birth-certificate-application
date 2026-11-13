@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Application Details{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div><span class="eyebrow text-primary">APPLICATION DETAILS</span><h2 class="fw-bold mb-0">BC-{{ application.created_at[:4] }}-{{ "%05d"|format(application.id) }}</h2></div>
+  <span class="status status-{{ application.status|lower|replace(' ','-') }}">{{ application.status }}</span>
+</div>
+<div class="panel p-3 p-md-4">
+  <div class="row g-4">
+    <div class="col-md-6"><h5 class="section-title">Child Details</h5><p><strong>Name:</strong> {{ application.child_name }}</p><p><strong>Date of birth:</strong> {{ application.dob }}</p><p><strong>Gender:</strong> {{ application.gender }}</p><p><strong>Place of birth:</strong> {{ application.place_of_birth }}</p></div>
+    <div class="col-md-6"><h5 class="section-title">Parent Details</h5><p><strong>Father:</strong> {{ application.father_name }}</p><p><strong>Mother:</strong> {{ application.mother_name }}</p><p><strong>Phone:</strong> {{ application.phone }}</p><p><strong>Address:</strong> {{ application.address }}</p></div>
+  </div>
+  <hr><p><strong>Applicant:</strong> {{ application.applicant_name }}</p><p><strong>Submitted:</strong> {{ application.created_at[:10] }}</p>
+  <p><strong>Supporting document:</strong> <a href="{{ url_for('view_document', application_id=application.id) }}">{{ application.document_name }}</a></p>
+  <p><strong>Officer remarks:</strong> {{ application.remarks or 'No remarks added.' }}</p>
+  {% if application.status == 'Approved' %}<a class="btn btn-success mt-2" href="{{ url_for('certificate', application_id=application.id) }}">Download Certificate PDF</a>{% endif %}
+  {% if current_role == 'applicant' %}<a class="btn btn-light mt-2" href="{{ url_for('applicant_dashboard') }}">Back to Dashboard</a>{% else %}<a class="btn btn-light mt-2" href="{{ url_for('officer_dashboard') }}">Back to Applications</a>{% endif %}
+</div>
+{% endblock %}

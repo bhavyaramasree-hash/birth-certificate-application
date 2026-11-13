@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Administrator Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4"><span class="eyebrow text-primary">SYSTEM ADMINISTRATION</span><h2 class="fw-bold">Administrator Dashboard</h2><p class="text-secondary">Monitor application records and manage officer access.</p></div>
+<div class="row g-3 mb-4">
+  {% for label,value in [('Total Applications',stats.total),('Submitted',stats.submitted),('Under Verification',stats.pending),('Approved',stats.approved),('Rejected',stats.rejected)] %}
+  <div class="col-6 col-lg"><div class="stat-card"><div class="stat-number">{{ value }}</div><div class="text-secondary small">{{ label }}</div></div></div>
+  {% endfor %}
+</div>
+<div class="panel p-3 p-md-4 mb-4">
+  <h5 class="section-title">Create Registration Officer</h5>
+  <form method="post" action="{{ url_for('create_officer') }}" class="row g-2 align-items-end">
+    <div class="col-md-4"><label class="form-label">Officer name</label><input class="form-control" name="full_name" required></div>
+    <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
+    <div class="col-md-3"><label class="form-label">Temporary password</label><input class="form-control" type="password" name="password" minlength="8" required></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">Add</button></div>
+  </form>
+</div>
+<div class="panel">
+  <div class="panel-heading"><h5 class="mb-0">Registered Users</h5></div>
+  <div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead><tbody>
+  {% for u in users %}<tr><td>{{ u.full_name }}</td><td>{{ u.email }}</td><td><span class="badge text-bg-light">{{ u.role|title }}</span></td><td>{{ u.created_at[:10] }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+{% endblock %}

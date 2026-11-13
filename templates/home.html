@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home | Birth Certificate Portal{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="eyebrow">SIMPLE · SECURE · DIGITAL</span>
+      <h1 class="display-5 fw-bold mt-3">Birth Certificate<br><span>Application System</span></h1>
+      <p class="lead mt-3">Submit applications online, upload supporting documents and follow every update from one place.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Apply Now</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Sign In</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-art">
+        <div class="certificate-icon">✦</div>
+        <div class="art-title">Your records,<br>made simpler.</div>
+        <div class="art-line"></div><div class="art-line short"></div>
+        <div class="art-seal">BC</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="row g-3">
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">📝</div><h5>Online Application</h5><p>Enter child and parent details through a guided form.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">📁</div><h5>Document Submission</h5><p>Upload supporting documents securely for review.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon">🔎</div><h5>Track Your Status</h5><p>Check whether your application is submitted, under review, approved or rejected.</p></div></div>
+</div>
+<div class="text-center mt-4 text-secondary small">For academic demonstration only; not an official government service.</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="form-card">
+    <div class="text-center mb-4"><div class="round-icon">↗</div><h2 class="fw-bold">Welcome Back</h2><p class="text-secondary">Sign in to continue to your portal.</p></div>
+    <form method="post">
+      <label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required>
+      <label class="form-label">Password</label><input class="form-control mb-4" type="password" name="password" required>
+      <button class="btn btn-primary w-100 btn-lg">Login</button>
+    </form>
+    <p class="text-center mt-3 mb-0 text-secondary">New applicant? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <div class="demo-box mt-4">
+      <strong>Demo staff login</strong><br>
+      Officer: officer@birthdemo.com / Officer@123<br>
+      Admin: admin@birthdemo.com / Admin@123
+    </div>
+  </div>
+</div>
+{% endblock %}
